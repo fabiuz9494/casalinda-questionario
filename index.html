@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casa Linda Market — qualche domanda prima di partire</title>
+<meta name="theme-color" content="#F3EADA">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%2326358D'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23F3EADA'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,400..800;1,400..600&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* i due colori del marchio Casa Linda, presi dal logo */
+  --blu:#26358D;
+  --blu-cupo:#1A2666;
+  --rosso:#E40D11;
+  /* la carta: quella del banco gastronomia, non il bianco da ufficio */
+  --carta:#F3EADA;
+  --carta-2:#EADFCB;
+  --carta-3:#E1D3BA;
+  --inchiostro:#221D18;
+  --inchiostro-soft:rgba(34,29,24,.62);
+  --filo:rgba(34,29,24,.16);
+  --filo-forte:rgba(34,29,24,.3);
+  --oro:#B8862F;
+
+  --serif:"Petrona", Georgia, "Times New Roman", serif;
+  --sans:"Karla", -apple-system, "Segoe UI", sans-serif;
+  --max:720px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; overflow-x:clip}
+body{
+  margin:0; background:var(--carta); color:var(--inchiostro);
+  font-family:var(--sans); font-size:17px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+/* grana della carta: dà materia, non si vede ma si sente */
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+}
+img{max-width:100%; display:block}
+h1,h2,h3{font-family:var(--serif); font-weight:600; line-height:1.06; margin:0; letter-spacing:-.015em; text-wrap:balance}
+p{margin:0; text-wrap:pretty}
+button{font:inherit; color:inherit; cursor:pointer}
+
+.foglio{max-width:var(--max); margin:0 auto; padding:0 1.15rem 5rem; position:relative; z-index:1}
+
+/* ---------- testata ---------- */
+.testata{
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  padding:1.3rem 0 .9rem;
+}
+.marchio{display:flex; align-items:center; gap:.7rem; min-width:0}
+/* il logo vero del negozio, disegnato dentro la pagina: nessun file da caricare */
+.logo-cl{height:38px; width:auto; flex:none; display:block}
+.marchio .sotto{
+  font-size:.66rem; letter-spacing:.19em; text-transform:uppercase;
+  color:var(--inchiostro-soft); font-weight:700; white-space:nowrap;
+  border-left:1px solid var(--filo); padding-left:.7rem;
+}
+@media (max-width:420px){ .logo-cl{height:30px} .marchio .sotto{display:none} }
+.passo{font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; font-weight:700; color:var(--inchiostro-soft); white-space:nowrap}
+
+/* nastro di avanzamento */
+.nastro{height:6px; background:var(--carta-3); border-radius:99px; overflow:hidden; margin-bottom:1.8rem}
+.nastro i{
+  display:block; height:100%; width:0; border-radius:99px;
+  background:linear-gradient(90deg, var(--blu), var(--blu) 62%, var(--rosso));
+  transition:width .5s cubic-bezier(.2,.7,.2,1);
+}
+
+/* ---------- copertina ---------- */
+.copertina{
+  position:relative; overflow:hidden;
+  border:1px solid var(--filo); border-radius:18px;
+  background:linear-gradient(168deg, #FBF4E7, var(--carta-2));
+  padding:clamp(1.8rem,5vw,2.9rem);
+  box-shadow:0 26px 60px -40px rgba(34,29,24,.6);
+}
+.copertina::before{content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--blu)}
+/* il bollo: come quello che si mette sui pacchi al banco */
+.bollo{
+  position:absolute; right:-26px; top:-26px; width:150px; height:150px; border-radius:50%;
+  border:2px solid rgba(228,13,17,.5); color:var(--rosso);
+  display:grid; place-items:center; text-align:center; transform:rotate(-14deg);
+  font-family:var(--serif); font-weight:700; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase;
+  opacity:.5; padding:2.4rem 1rem 1rem;
+}
+.occhiello{
+  font-size:.7rem; letter-spacing:.22em; text-transform:uppercase; font-weight:700;
+  color:var(--rosso); margin:0 0 1rem; display:flex; align-items:center; gap:.7rem;
+}
+.occhiello::before{content:""; width:26px; height:2px; background:var(--rosso); flex:none}
+.copertina h1{font-size:clamp(2rem,7vw,3.15rem); margin:0 0 1rem}
+.copertina h1 i{font-style:italic; color:var(--blu)}
+.copertina p{color:var(--inchiostro-soft); max-width:52ch; margin-bottom:.8rem}
+.copertina p b{color:var(--inchiostro); font-weight:600}
+.tempi{
+  display:flex; flex-wrap:wrap; gap:.5rem 1.4rem; margin-top:1.4rem; padding-top:1.2rem;
+  border-top:1px solid var(--filo); font-size:.86rem; color:var(--inchiostro-soft);
+}
+.tempi span{display:flex; align-items:center; gap:.45rem}
+.tempi b{color:var(--blu); font-weight:700}
+
+/* ---------- schermata di sezione ---------- */
+.scena{animation:entra .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes entra{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion:reduce){ .scena{animation:none} .nastro i{transition:none} }
+
+.capo{display:flex; gap:1rem; align-items:flex-start; margin-bottom:1.6rem}
+.capo .numero{
+  font-family:var(--serif); font-weight:700; font-size:2.6rem; line-height:.85; color:var(--carta);
+  background:var(--blu); border-radius:12px; padding:.5rem .65rem; flex:none;
+  box-shadow:0 10px 24px -14px rgba(38,53,141,.95);
+}
+.capo h2{font-size:clamp(1.5rem,4.6vw,2.05rem)}
+.capo p{color:var(--inchiostro-soft); font-size:.95rem; margin-top:.4rem}
+
+.domanda{
+  border:1px solid var(--filo); border-radius:14px; background:rgba(255,255,255,.42);
+  padding:1.15rem 1.2rem; margin-bottom:1rem;
+}
+.domanda > label, .domanda > .testo-d{
+  display:block; font-family:var(--serif); font-size:1.14rem; font-weight:600; line-height:1.28;
+  margin-bottom:.3rem;
+}
+.aiuto{display:block; font-size:.85rem; color:var(--inchiostro-soft); margin-bottom:.8rem}
+.facolt{
+  font-family:var(--sans); font-size:.62rem; letter-spacing:.14em; text-transform:uppercase;
+  font-weight:700; color:var(--oro); margin-left:.5rem; vertical-align:.15em; white-space:nowrap;
+}
+
+textarea, input[type=text]{
+  width:100%; font-family:var(--sans); font-size:1rem; color:var(--inchiostro);
+  background:#FFFDF8; border:1.5px solid var(--filo); border-radius:10px;
+  padding:.75rem .85rem; resize:vertical; line-height:1.55;
+}
+textarea{min-height:92px}
+textarea:focus, input[type=text]:focus{outline:none; border-color:var(--blu); box-shadow:0 0 0 3px rgba(38,53,141,.13)}
+::placeholder{color:rgba(34,29,24,.36)}
+
+/* opzioni: si "timbrano" quando le scegli */
+.scelte{display:flex; flex-direction:column; gap:.5rem}
+.scelta{
+  display:flex; align-items:center; gap:.75rem; width:100%; text-align:left;
+  background:#FFFDF8; border:1.5px solid var(--filo); border-radius:11px;
+  padding:.72rem .85rem; transition:border-color .18s ease, background .18s ease, transform .12s ease;
+}
+.scelta:hover{border-color:var(--filo-forte)}
+.scelta:active{transform:scale(.995)}
+.segno{
+  width:22px; height:22px; flex:none; border-radius:6px; border:1.5px solid var(--filo-forte);
+  display:grid; place-items:center; background:#fff;
+  transition:background .18s ease, border-color .18s ease;
+}
+.scelta.tonda .segno{border-radius:50%}
+.segno svg{width:13px; height:13px; opacity:0; transform:scale(.4); transition:opacity .18s ease, transform .18s ease}
+.scelta.presa{border-color:var(--blu); background:rgba(38,53,141,.07)}
+.scelta.presa .segno{background:var(--blu); border-color:var(--blu)}
+.scelta.presa .segno svg{opacity:1; transform:none; fill:#fff}
+.scelta span{flex:1; min-width:0}
+
+/* ---------- comandi ---------- */
+.comandi{display:flex; gap:.7rem; margin-top:1.8rem; flex-wrap:wrap}
+.tasto{
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  border:1.5px solid var(--blu); border-radius:999px; padding:.85rem 1.6rem;
+  font-weight:700; font-size:.98rem; background:transparent; color:var(--blu);
+  transition:background .2s ease, color .2s ease, transform .12s ease;
+}
+.tasto:hover{background:rgba(38,53,141,.08)}
+.tasto:active{transform:translateY(1px)}
+.tasto.pieno{background:var(--blu); color:#FFF8EC; border-color:var(--blu); flex:1; min-width:180px}
+.tasto.pieno:hover{background:var(--blu-cupo)}
+.tasto.rosso{background:var(--rosso); border-color:var(--rosso); color:#fff}
+.tasto.rosso:hover{background:#C10B0E}
+.tasto svg{width:17px; height:17px; fill:currentColor; flex:none}
+
+/* ---------- fine ---------- */
+.fine .copertina{text-align:left}
+.dritta{
+  margin-top:.9rem; font-size:.88rem; color:var(--inchiostro-soft);
+  border-left:3px solid var(--rosso); padding-left:.8rem;
+}
+.riepilogo{
+  margin-top:1.4rem; border:1px solid var(--filo); border-radius:14px; background:#FFFDF8;
+  padding:1rem 1.1rem; max-height:340px; overflow:auto;
+  font-family:ui-monospace, "Cascadia Mono", Menlo, monospace; font-size:.8rem; line-height:1.65;
+  white-space:pre-wrap; color:var(--inchiostro-soft);
+}
+.avviso{
+  position:fixed; left:50%; bottom:1.4rem; transform:translateX(-50%) translateY(150%);
+  background:var(--inchiostro); color:var(--carta); padding:.75rem 1.2rem; border-radius:999px;
+  font-size:.9rem; font-weight:600; z-index:50; box-shadow:0 16px 40px -18px rgba(0,0,0,.8);
+  opacity:0; visibility:hidden; transition:transform .3s ease, opacity .3s ease, visibility .3s;
+}
+.avviso.su{transform:translateX(-50%) translateY(0); opacity:1; visibility:visible}
+
+.piede{
+  margin-top:2.6rem; padding-top:1.2rem; border-top:1px solid var(--filo);
+  display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;
+  font-size:.8rem; color:var(--inchiostro-soft);
+}
+.piede .ins{font-family:var(--serif); font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--inchiostro)}
+
+@media (max-width:560px){
+  .capo .numero{font-size:2.1rem; padding:.42rem .5rem}
+  .bollo{width:120px; height:120px; right:-30px; top:-30px; font-size:.66rem; padding:2rem .8rem .8rem}
+  .tasto{padding:.8rem 1.2rem}
+  .tasto.pieno{min-width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="foglio">
+  <div class="testata">
+    <div class="marchio">
+      <svg class="logo-cl" role="img" aria-label="Casa Linda Market" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 500 200"> <path fill="#e40d11" d="M456.7,121.2c.2-.5.5-1.3.7-1.9,1.9-5.6-.3-16.1,9-8.2,2.3,2,2.1,6,2.1,8.9,4.3,0,8.6-.6,12.9,0,2,.3,4.1,2.6,2.8,4.4-1.4.6-14.1,0-16.7,0-2.5,8.1-11.6,37.3-9.5,43.9.2.7.5.9,1.1,1.3,4.9.4,16.3-17.6,19-22,.9-1.5,4.1-5.6,5.9-2.7,0,1.3-.5,2.3-1.1,3.3-5.3,8.2-9.5,17.3-16.6,24.1-3,2.9-6.4,3.4-10.4,1.8-3.5-1.4-5.6-3.8-7.1-7.3-.8-2.6-.9-5.7-1-8.4-4.2,6-12.7,13.9-19.9,16-8.3,2.4-12-2.8-14.1-10-2.4,2.8-7.2,7-10.5,8.3-13.4,5.3-14.8-8.2-18.2-16.1-1.3,3.3-2.2,6.4-2.9,9.9-.6,2-.3,6.7-1.8,8.2-2,1.9-5.8-1.7-6.8-3.1-3.6-5.2-1.8-13.6-.8-19.3-3,2.8-8.1,7.6-12.4,6.7-4.6-1-3.5-8.3-2.8-11.5-5.1,5.2-11.3,12.4-13.7,19.5-.7,1.9,0,6.4-.9,7.7-1.9.7-4.8-.1-6.2-1.7-2.1-2.4-1.9-5.6-1.8-8.6-7.1,9.2-16.5,17.3-22.9,2.1-2.6,2.9-6,6.8-9.8,7.9-4.4,1.3-9.6-1.6-10.6-6.1-1.3-5.4.8-12.1,3.5-16.9,2.6-4.6,7.1-9.4,12.4-10.8,4.6-1.1,7.5,0,11.3,2.3,1.9-1.5,2.9-2.1,5.4-2.3,6.3-.4,3.8,5.6,2.4,8.9-2,4.9-3.8,9.9-4.3,15.2-.2,2.2-.1,4.2,0,6.4.4-.2.8-.5,1.1-.7,6.8-4.7,13.3-16.6,16.3-24.1.6-1.4,1.2-4.9,1.5-6.5,7.4,1.2,8.3,3.9,8.1,10.7,2.6-3.2,5.2-7.6,8.8-9.6,2.2-1.2,6.7,1,7.8,3.2,1.7,3.4.3,7.1-.7,10.4,2.5-2.1,6.1-4.5,7.9-7.2,3.3-4.9,11-32.7,12.8-39.4,1.8,0,3.6.5,5.2,1,1.7.6,3.8,1.6,4.6,3.3,2.5,5.4-6.3,28.8-8.5,35.3,2.9-1.8,6.4-5.1,8.7-7.8.9-.9,3.4-6.2,4.5-6.5,3.3-1,7.2,3.6,6.3,6.7-1.7,5.9-6.5,9.2-11.1,12.3,4.3,6,3.3,9.9,5.5,16.4.5,1.5,3.7-.7,4.5-1.3,3.4-2.7,6.5-6.1,8.6-9.8,2.6-5.1,4.1-10.6,8.7-14.5,6-5.7,18.1-2.7,17.6,6.5-.2,3-2.4,5.9-4.7,7.8-3.4,2.8-6.9,3.8-11.3,3.3-.5,2.5-2.6,9.4,1.1,10.5,1,.3,2.9-.4,3.8-1,6.5-4.2,11.8-10.1,16.3-16.3,1.4-1.9,2.8-3.9,3.7-6,1.1-2.6,1.8-5.6,2.5-8.3,1.3-4.6,2.6-9.3,3.8-14-2.5,0-14.8,2.6-15.1.6,1.6-2.9,12.2-4.1,16-5.2ZM302.6,169.1c5.4-4.8,10-11.6,12.5-18.4.9-2.4,1.4-5.7-2.1-5.8-5.3,4.9-9.3,10.8-11.7,17.5-.7,1.8-1.7,5.9.8,6.8l.5-.2ZM427.4,157.1c2.8-1.4,4.9-3.2,6.7-5.9,1.3-1.9,3-5.3-.3-6.3-2.3,1.7-8.7,9.5-7.7,12.3.7.2.5.1,1.3,0Z"></path> <path fill="#26358d" d="M57.7,18.9c1.7-.1,3.9.4,5.5,1,9,3.7,7.3,14.9,4.3,22.2-1.3,3.3-4.9,7.9-8.9,5.4-1.1-.7-1.4-.5-1.9-1.8.4-1.4,3.1-4.4,4.2-6,1.9-3,4.3-7.1,4.1-10.6,0-1.7-3.2-2.5-4.4-1.9-8.5,4.2-16.9,15.1-21.6,22.9-6.7,11-11.1,25.1-8.5,37.9.2,1.5,2,5.1,3.5,5.6,9,2.9,22-9.7,26.6-16.4,1.2-1.8,2.2-6.2,3.5-8.2,5.9-9.6,13.2-14.9,23.9-8.7,2.7-2.6,4.8-3.7,8.4-1,.4.3,1.2,1.4,1.1,2-1,4.2-9.4,23.6-5.7,26.5,4,.7,15.1-18.7,16.9-22.7.4-.9.6-5.2,1-6.7,1.5-6.4,12.7-4.7,14.9-.6.3,2.3-2.9,3.4-3.7,4.9-2.1,4,2.1,11.7,3.5,15.5.7,1.7,1.2,3.4,1.5,5.2,2-1.8,6.5-5.8,7.4-8.1,3-7.1,6.8-14.6,14.7-17.2,4.3-1.4,8.3,0,12.2,2.1,1.7-1.7,3.2-3.1,5.9-2.3,2.1.6,4,2,3.3,4.5-.6,2.1-1.5,4.1-2.3,6.2-1,2.7-1.9,5.4-2.7,8.1-.6,2-2.9,10.4,0,11.1,4.7-1.8,13.6-16.6,15.5-21.5,1.4-3.9,2.5-7.9,3.8-11.9,3.1-9.4,6.2-18.7,8-28.5,0-.4,1.1-.8,1.4-.7,3.6.1,9.3,1.7,8.6,6.4.3,7.8-17,51.5-11.6,55.8,4.7.7,18.2-16.4,20.4-20.5,1-2,1.7-6.1,2.5-8.3.6-1.7,2.8-1.4,4.1-.7,2.7,1.6,4,3.2,4.9,6.2-1,5.3-6.9,20.4-5.9,23.9h.5c5.7-1.7,18.7-19.3,20.9-25.2.3-.9.3-4.8.3-6,7.5-.3,11,1.3,10.3,9.6,2.5-3.3,4.5-7.1,8.1-9.3,2.9-2.1,8.9.2,10.2,3.3,3.6,8.1-4.5,19.7-6.8,27.4,3.7-2.1,12.4-10,14.4-13.6,6.7-12,11-26.1,28.2-20.1,3.2-5.8,4.9-11.1,7-17.3.8-2.4,2.6-9.4,3.8-11.2,1.3-.5,2.6.2,3.9.7.3.2.7.4,1,.7,5.8,4.4.9,13.2-.4,18.8-1.5,6.5-14,38.5-8,42.8,2.8,0,9.8-8.1,10.9-10.6,3.4-7.8,7.3-17,16.1-20,4-1.4,8.4.4,11.9,2.3,1-.9,3.2-2.6,4.4-2.5,7.4.7,4.6,5.5,2.7,10.4-.9,2.3-9.9,28.1.8,16.9,4.3-4.5,7.9-11.8,11-17.2,1-1.7,2.8-6.2,4.9-6.4,5.2,2.9-7.7,19.8-9.7,22.6-6.9,9.3-16,12.6-21-.3-2.8,2.7-4.8,6.5-8.7,7.8-6.2,2-10.2-1.4-12.2-7-1.1,1.1-2.2,2.3-3.3,3.4-8.8,9.1-18.5,2.7-18.6-9.2-2.5,3-4.6,6.3-7.3,9.2-4.4,4.9-9.7,5.5-14.7,1-2.9-2.6-2.8-6.2-2.9-9.9-3.6,4.6-11.3,14.2-17.9,12.5-9.7-2.7-1.5-16.4.3-22.3,1-3.1,1.8-5.3,2.5-8.5-.2.1-.3.2-.4.3-5.8,4.5-12.4,16.3-14.9,23.2-.8,2.2-1.2,5.6-1.5,8-12,.7-10.3-7.6-7.9-16.2-4.2,5.1-12.1,16-19.5,16.2-7.1.2-7.6-7.9-7.5-13.2-3.2,4.9-10.8,13.1-17,13.5-9.3.6-10.3-8-10.9-15-4.1,6-13.9,20.9-22.6,12.2-1.6-1.6-2.4-3.7-3.2-5.8-3.2,3.2-5.9,7.7-10.8,8.2-6.7.7-9.5-3.8-10.2-9.6-5.1,4.7-11.3,10.2-18.7,10-5.5-.1-9.7-2-13.5-5.9-7.9,8.5-14.4,7.8-19.1-2.7-2.1,2.1-3.7,4.5-6.2,6.2-5.6,3.6-10.2,2.4-13.8-2.9-13.7,15.5-42.8,20.1-45.4-6.5-1.9-20.1,20.5-59.6,42.2-61.6ZM284.6,88.7c9.3-5.3,12.2-13.3,15.5-23,.5-1.5,1.8-6.9-.4-7.6-8.7,5.8-13.5,15.9-16,25.8-.3,1.4-.7,4.1.8,4.8ZM71.6,86.1c3.7-3.7,16-18.3,12.5-23.5-.8-.6-1-.7-1.9-.7-5.3,4.4-8.9,9.8-11.5,16.2-.8,2.1-2.6,6.8.2,8.2l.7-.2ZM331.9,86.1c5.7-5.1,10.3-11.8,12.6-19.1.6-1.8,1.2-5.5-1.9-5.2-5.2,4.3-11.9,13.7-12.7,20.6-.1,1.2-.2,2.4.6,3.4.8.4.5.4,1.4.2ZM143.2,86.4c5.3-4.8,9.8-10.8,12.6-17.4.9-2.2,1.9-6-.7-7.5-5.9,4-9.3,10.1-12.2,16.5-1,2.3-2.7,6.8.3,8.4ZM103.7,81.6c1.7,1.4,2.6,3.2,3.8,5.1,2.3,1.1,3.9-.3,4.8-2.4,2.1-4.6.9-9.5-1.4-13.8-2.2,3.7-4.6,7.6-7.1,11.1Z"></path> <path fill="#e40d11" d="M287.7,105.6c.2,0,.3,0,.5,0,3.7.4,6.8,3,9,5.9-1,7.1-2.7,9.8-4.6,16.3-3,10.3-6.4,20.9-8.2,31.4-.8,4.4-1,8.9-.4,13.3.4,2.4,1.3,5.4,1.2,7.8-1.3,1.1-3.1.9-4.6.3-2.7-1-6.3-3.2-7.3-6.1-5.6-15.7,3.2-38.4,8.4-53.3-9.7,12.1-19.3,26.6-25.4,40.9-.3.7-1.4,3.4-2.3,3.4-9.3.1-10.3-6.9-9.2-12.6,2.3-11.8,7-20.8,11.6-31-4.2,3.7-6.8,6.5-10.3,11-7.1,9.5-12.5,20.2-15.9,31.6-.5,1.8-1.1,3.4-1.1,5.3,0,2.2,2.6,6.9,1.9,8.3-3,2.6-8.4.3-11-2-10.8-12,5.6-50.5,11.1-64.1-9.2,4.5-15.3,17.1-17.6,26.7-.5,1.9-.9,8.9-2.7,9.2-4.4-1.7-5.9-8.7-4.5-12.9,3.5-11.1,12.1-19.4,21.3-26,5.6-4,17.2-2,15.4,5.6-2.3,9.6-6.8,19.4-9.7,29,5.8-10.4,12.8-20.9,21.2-29.4,3-3,6.8-5.4,11-3.3,5.9,3,3.2,9.8,1.4,14.5-.9,2.3-1.7,4.6-2.6,6.9-.3.9-1.1,2.2-.9,2.9,5.9-9.5,14-25,24.3-29.9Z"></path> </svg>
+      <span class="sotto">il sito nuovo</span>
+    </div>
+    <span class="passo" id="passo">Copertina</span>
+  </div>
+  <div class="nastro"><i id="nastro"></i></div>
+
+  <div id="palco"></div>
+
+  <div class="piede">
+    <span>Le risposte restano su questo telefono finché non le mandi.</span>
+    <span class="ins">Insegna</span>
+  </div>
+</div>
+
+<div class="avviso" id="avviso"></div>
+
+<script>
+/* ======================================================================
+   DOVE CAMBIARE LE COSE
+   - le domande: array SEZIONI qui sotto
+   - il numero a cui arrivano le risposte: CONTATTO
+   tipi di domanda: "riga" (una riga), "testo" (più righe),
+                    "una" (una scelta sola), "piu" (più scelte)
+   ====================================================================== */
+const CONTATTO = { whatsapp:"393932936709", nome:"Fabio" };
+
+const SEZIONI = [
+ {
+  n:"01", tit:"Il negozio, in due parole",
+  sub:"Le cose che devono comparire in cima al sito e che nessuno può sapere al posto tuo.",
+  qs:[
+   {id:"nome", t:"riga", q:"Come deve comparire il nome sul sito?",
+    ph:"Es. Casa Linda Market — oppure il nome che usa la gente in paese"},
+   {id:"dove", t:"riga", q:"Indirizzo, paese e provincia",
+    ph:"Via, numero, CAP, comune (PR)"},
+   {id:"orari", t:"testo", q:"Orari di apertura e giorni di chiusura",
+    ph:"Anche in disordine: li sistemo io. Segna se cambiano d'estate."},
+   {id:"storia", t:"testo", q:"Da quanto c'è il negozio e chi ci lavora?",
+    aiuto:"Serve per la parte «chi siamo». Scrivi come viene, ai testi penso io.",
+    facolt:true, ph:"Es. aperto da mio padre nel 1994, oggi ci lavoriamo in tre…"},
+   {id:"reparti", t:"piu", q:"Cosa si trova dentro?",
+    aiuto:"Segna tutto quello che c'è, anche le cose che ti sembrano scontate.",
+    o:["Banco gastronomia (salumi e formaggi al taglio)","Taralli e prodotti sfusi",
+       "Pane e prodotti da forno","Frutta e verdura","Carne","Pesce",
+       "Surgelati","Scaffale alimentari (pasta, conserve, scatolame)",
+       "Vini, birre e bevande","Prodotti per la casa e detersivi",
+       "Casalinghi (piatti, pentole, utensili)","Cartoleria, giocattoli, piccoli regali",
+       "Prodotti tipici pugliesi","Altro (lo scrivo sotto)"]},
+   {id:"reparti_altro", t:"riga", q:"Cos'altro?", facolt:true, ph:"(solo se hai segnato «Altro»)"},
+   {id:"forti", t:"testo", q:"Le tre cose per cui la gente entra da te e non dal supermercato",
+    aiuto:"È la domanda più importante di tutte: da qui nasce la prima riga del sito.",
+    ph:"Es. la mozzarella che arriva il martedì, i taralli fatti dal forno di…, il fatto che ti conosco per nome"}
+  ]
+ },
+ {
+  n:"02", tit:"Come lavori con i clienti",
+  sub:"Quello che già fai e che sul sito varrebbe oro, perché gli altri non ce l'hanno.",
+  qs:[
+   {id:"servizi", t:"piu", q:"Quali di questi servizi fai già?",
+    o:["Consegna a domicilio","Ordini per telefono","Ordini su WhatsApp",
+       "Vassoi e piatti pronti su ordinazione","Spesa preparata da ritirare",
+       "Ordini per feste e ricorrenze","Buste della spesa a domicilio per gli anziani",
+       "Nessuno di questi, per ora"]},
+   {id:"servizi_come", t:"testo", q:"Come arrivano gli ordini adesso, e chi li prende?",
+    facolt:true, ph:"Es. mi chiamano al fisso e segno su un quaderno; su WhatsApp risponde mia figlia…"},
+   {id:"clienti", t:"piu", q:"Chi entra in negozio, di solito?",
+    o:["Gente del paese, sempre gli stessi","Famiglie","Anziani",
+       "Lavoratori di passaggio","Turisti, soprattutto d'estate",
+       "Bar, ristoranti o altre attività","Ci sono le seconde case, quindi dipende dai mesi"]},
+   {id:"stagione", t:"una", q:"Il lavoro cambia molto con le stagioni?",
+    o:["Sì, d'estate raddoppia","Sì, ma poco","No, è uguale tutto l'anno"]},
+   {id:"concorrenza", t:"testo", q:"Chi ti fa concorrenza, e cosa hanno che tu non hai?",
+    facolt:true, ph:"Serve per capire su cosa puntare. Anche brutale, tanto lo leggo solo io."}
+  ]
+ },
+ {
+  n:"03", tit:"La carta fedeltà",
+  sub:"Ce l'hai già e funziona: il punto è portarla dentro un sito vero, senza perdere niente.",
+  qs:[
+   {id:"carta_come", t:"testo", q:"Come funziona adesso? Punti, premi, sconti…",
+    ph:"Es. un punto ogni euro, a 500 punti buono da 5 €. Scrivi le regole come le dici al cliente."},
+   {id:"carta_chi", t:"una", q:"Chi tiene i conti dei punti, oggi?",
+    o:["Il programma della cassa","Il sito che ho adesso","Un programma a parte sul computer",
+       "Foglio Excel o quaderno","Non lo so con precisione"]},
+   {id:"carta_quanti", t:"una", q:"Più o meno quanti clienti hanno la carta?",
+    o:["Meno di 100","Fra 100 e 500","Fra 500 e 2000","Più di 2000","Non saprei dire"]},
+   {id:"carta_dati", t:"una", q:"Le carte già attive devono continuare a funzionare nel sito nuovo?",
+    aiuto:"Cioè: i punti che i clienti hanno adesso vanno portati dentro.",
+    o:["Sì, assolutamente: nessuno deve perdere i punti","Sarebbe meglio, ma non è obbligatorio",
+       "No, si può ripartire da zero","Non lo so, vediamolo insieme"]},
+   {id:"carta_sito", t:"piu", q:"Cosa vuoi che il cliente possa fare dal sito?",
+    o:["Vedere quanti punti ha","Iscriversi da solo, senza venire in cassa",
+       "Vedere i premi e quanto manca al prossimo","Ricevere buoni da mostrare alla cassa",
+       "Ricevere un avviso quando arriva un premio o un'offerta",
+       "Niente di più di quello che fa già"]},
+   {id:"carta_dipendenti", t:"testo", q:"Nel sito di adesso c'è un'area per i dipendenti: a cosa serve?",
+    facolt:true, ph:"Se serve ancora la rifacciamo, se non la usa nessuno la togliamo."}
+  ]
+ },
+ {
+  n:"04", tit:"Cosa deve fare il sito nuovo",
+  sub:"Qui decidi tu il mestiere del sito. Il resto viene di conseguenza.",
+  qs:[
+   {id:"obiettivo", t:"una", q:"Se il sito potesse fare una cosa sola, quale?",
+    o:["Far conoscere il negozio a chi non lo conosce","Far usare di più la carta fedeltà",
+       "Far arrivare più ordini e prenotazioni","Far vedere le offerte della settimana",
+       "Dare un posto serio dove mandare la gente dai social"]},
+   {id:"offerte", t:"una", q:"Le offerte della settimana come le fai vedere adesso?",
+    o:["Volantino di carta","Foto su Facebook o Instagram","Cartelli in negozio",
+       "Gruppo WhatsApp","Non faccio offerte fisse"]},
+   {id:"offerte_sito", t:"una", q:"Ti piacerebbe poterle mettere sul sito da solo, dal telefono?",
+    o:["Sì, e voglio farlo io","Sì, ma preferisco che le carichi tu","No, non serve"]},
+   {id:"online", t:"una", q:"Vendere online, con pagamento e spedizione: ci pensi?",
+    aiuto:"Cambia parecchio il lavoro e il prezzo: meglio saperlo adesso.",
+    o:["No, il negozio è fisico e basta","Forse più avanti, non ora",
+       "Sì, almeno per i prodotti tipici","Sì, per tutto"]},
+   {id:"foto", t:"piu", q:"Che foto hai già?",
+    o:["Foto del negozio dentro","Foto della vetrina o dell'insegna","Foto del banco e dei prodotti",
+       "Foto di noi che lavoriamo","Il logo in buona qualità","Poche o niente: le facciamo"]},
+   {id:"social", t:"riga", q:"Pagine social attive (e chi le tiene)", facolt:true,
+    ph:"Es. Facebook Casa Linda — la tiene mia figlia"}
+  ]
+ },
+ {
+  n:"05", tit:"Il contorno pratico",
+  sub:"Le ultime cinque. Poi ti mando una proposta con prezzo e tempi, senza impegno.",
+  qs:[
+   {id:"dominio", t:"una", q:"Il dominio casalindamarket.it: hai tu gli accessi?",
+    o:["Sì, ho tutto io","Ce l'ha chi mi ha fatto il sito","Non ne ho idea"]},
+   {id:"vecchio", t:"una", q:"Il sito di adesso: cosa ne facciamo?",
+    o:["Si butta, si riparte da zero","Si tiene solo la parte della carta fedeltà",
+       "Deve restare online finché il nuovo non è pronto","Decidi tu, mi fido"]},
+   {id:"chi_decide", t:"riga", q:"Chi decide, oltre a te? E chi aggiornerà il sito dopo?",
+    facolt:true, ph:"Es. decido io, ma le foto le carica mia figlia"},
+   {id:"quando", t:"una", q:"Quando vorresti vederlo online?",
+    o:["Il prima possibile","Entro un mese","Prima dell'estate","Non ho fretta"]},
+   {id:"colori", t:"una", q:"Il blu e il rosso del tuo logo restano i colori del sito?",
+    aiuto:"Sono già i tuoi: la gente li riconosce sull'insegna e sulla carta.",
+    o:["Sì, quelli","Sì, ma vorrei alleggerirli un po'","Vorrei cambiare, ne parliamo"]},
+   {id:"note", t:"testo", q:"Qualcosa che non ti ho chiesto e che secondo te conta?",
+    facolt:true, ph:"Anche un'idea vaga, o un sito che ti piace. Scrivi pure."}
+  ]
+ }
+];
+
+/* ====================================================================== */
+const CHIAVE = "casalinda_questionario";
+const palco  = document.getElementById("palco");
+const nastro = document.getElementById("nastro");
+const etichettaPasso = document.getElementById("passo");
+const avviso = document.getElementById("avviso");
+let risposte = {};
+let scena = -1;                       /* -1 = copertina, poi 0..n, infine "fine" */
+let attesa = null;
+
+try { risposte = JSON.parse(localStorage.getItem(CHIAVE) || "{}"); } catch(e){ risposte = {}; }
+
+function salva(){
+  try { localStorage.setItem(CHIAVE, JSON.stringify(risposte)); } catch(e){}
+}
+function dimmi(testo){
+  avviso.textContent = testo;
+  avviso.classList.add("su");
+  clearTimeout(attesa);
+  attesa = setTimeout(()=> avviso.classList.remove("su"), 2600);
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+const SPUNTA = '<svg viewBox="0 0 24 24"><path d="M9.6 16.2 5.4 12l-1.4 1.4 5.6 5.6 12-12-1.4-1.4z"/></svg>';
+
+function avanzamento(){
+  const totale = SEZIONI.length + 1;
+  const fatte = scena < 0 ? 0 : Math.min(scena + 1, totale);
+  nastro.style.width = Math.round(fatte / totale * 100) + "%";
+  etichettaPasso.textContent = scena < 0 ? "Copertina"
+    : (scena >= SEZIONI.length ? "Fatto" : "Passo " + (scena + 1) + " di " + SEZIONI.length);
+}
+
+/* ---------- copertina ---------- */
+function copertina(){
+  const riprende = Object.keys(risposte).length > 0;
+  const quante = SEZIONI.reduce((n,s)=> n + s.qs.length, 0);
+  palco.innerHTML = `
+  <div class="scena">
+    <div class="copertina">
+      <div class="bollo">Casa Linda<br>Market</div>
+      <p class="occhiello">Prima di mettere mano al sito</p>
+      <h1>Poche domande.<br><i>Quelle che servono.</i></h1>
+      <p>Ciao! Prima di disegnare qualcosa a caso, ho bisogno di capire com'è fatto
+         davvero il tuo negozio: cosa vendi, chi entra, e come funziona la carta fedeltà
+         che hai già.</p>
+      <p><b>Non serve scrivere bene.</b> Butta giù come viene, ai testi ci penso io.
+         Dove non sai cosa rispondere, salta: ne parliamo a voce.</p>
+      <div class="tempi">
+        <span><b>${SEZIONI.length}</b> parti</span>
+        <span><b>${quante}</b> domande, quasi tutte da toccare</span>
+        <span>circa <b>${Math.max(6, Math.round(quante/3))}</b> minuti</span>
+      </div>
+      <div class="comandi">
+        <button class="tasto pieno" id="via">${riprende ? "Riprendi da dove eri" : "Cominciamo"}</button>
+        ${riprende ? '<button class="tasto" id="azzera">Ricomincia da capo</button>' : ""}
+      </div>
+    </div>
+  </div>`;
+  document.getElementById("via").onclick = ()=>{ scena = 0; disegna(); };
+  const az = document.getElementById("azzera");
+  if(az) az.onclick = ()=>{
+    risposte = {}; salva(); dimmi("Ripulito."); copertina();
+  };
+  avanzamento();
+  window.scrollTo({top:0, behavior:"instant"});
+}
+
+/* ---------- una sezione ---------- */
+function sezione(i){
+  const s = SEZIONI[i];
+  let dentro = "";
+  s.qs.forEach(q=>{
+    const facolt = q.facolt ? '<span class="facolt">se vuoi</span>' : "";
+    const aiuto  = q.aiuto ? `<span class="aiuto">${esc(q.aiuto)}</span>` : "";
+    let campo = "";
+    if(q.t === "riga"){
+      campo = `<input type="text" id="c_${q.id}" value="${esc(risposte[q.id] || "")}"
+                 placeholder="${esc(q.ph || "")}">`;
+    } else if(q.t === "testo"){
+      campo = `<textarea id="c_${q.id}" placeholder="${esc(q.ph || "")}">${esc(risposte[q.id] || "")}</textarea>`;
+    } else {
+      const scelte = q.o.map((o, k)=>{
+        const prese = risposte[q.id];
+        const attiva = q.t === "una" ? prese === o : (Array.isArray(prese) && prese.indexOf(o) >= 0);
+        return `<button type="button" class="scelta ${q.t === "una" ? "tonda" : ""} ${attiva ? "presa" : ""}"
+                  data-q="${q.id}" data-o="${esc(o)}" data-t="${q.t}">
+                  <span class="segno">${SPUNTA}</span><span>${esc(o)}</span></button>`;
+      }).join("");
+      campo = `<div class="scelte">${scelte}</div>`;
+    }
+    const etichetta = (q.t === "riga" || q.t === "testo")
+      ? `<label for="c_${q.id}">${esc(q.q)}${facolt}</label>`
+      : `<span class="testo-d">${esc(q.q)}${facolt}</span>`;
+    dentro += `<div class="domanda">${etichetta}${aiuto}${campo}</div>`;
+  });
+
+  palco.innerHTML = `
+  <div class="scena">
+    <div class="capo">
+      <span class="numero">${s.n}</span>
+      <div><h2>${esc(s.tit)}</h2><p>${esc(s.sub)}</p></div>
+    </div>
+    ${dentro}
+    <div class="comandi">
+      <button class="tasto pieno" id="avanti">${i === SEZIONI.length - 1 ? "Ho finito" : "Avanti"}</button>
+      <button class="tasto" id="indietro">Indietro</button>
+    </div>
+  </div>`;
+
+  palco.querySelectorAll(".scelta").forEach(b=>{
+    b.onclick = ()=>{
+      const id = b.dataset.q, val = b.dataset.o;
+      if(b.dataset.t === "una"){
+        risposte[id] = risposte[id] === val ? "" : val;
+        palco.querySelectorAll('.scelta[data-q="'+id+'"]').forEach(x=>x.classList.remove("presa"));
+        if(risposte[id]) b.classList.add("presa");
+      } else {
+        const ora = Array.isArray(risposte[id]) ? risposte[id] : [];
+        const dove = ora.indexOf(val);
+        if(dove >= 0) ora.splice(dove, 1); else ora.push(val);
+        risposte[id] = ora;
+        b.classList.toggle("presa", dove < 0);
+      }
+      salva();
+    };
+  });
+  palco.querySelectorAll("input[type=text], textarea").forEach(c=>{
+    c.oninput = ()=>{ risposte[c.id.slice(2)] = c.value.trim(); salva(); };
+  });
+
+  document.getElementById("avanti").onclick = ()=>{
+    scena = i + 1;
+    if(scena >= SEZIONI.length) finale(); else disegna();
+  };
+  document.getElementById("indietro").onclick = ()=>{
+    scena = i - 1;
+    if(scena < 0) copertina(); else disegna();
+  };
+  avanzamento();
+  window.scrollTo({top:0, behavior:"instant"});
+}
+
+/* ---------- riepilogo ---------- */
+function testoRisposte(){
+  let fuori = "CASA LINDA MARKET — risposte per il sito\n";
+  fuori += "compilate il " + new Date().toLocaleDateString("it-IT") + "\n";
+  SEZIONI.forEach(s=>{
+    let blocco = "\n\n== " + s.n + " " + s.tit.toUpperCase() + " ==\n";
+    let qualcosa = false;
+    s.qs.forEach(q=>{
+      const r = risposte[q.id];
+      const vuoto = !r || (Array.isArray(r) && !r.length);
+      if(vuoto) return;
+      blocco += "\n- " + q.q + "\n  " + (Array.isArray(r) ? r.join(", ") : r) + "\n";
+      qualcosa = true;
+    });
+    if(qualcosa) fuori += blocco;
+  });
+  const saltate = [];
+  SEZIONI.forEach(s=> s.qs.forEach(q=>{
+    const r = risposte[q.id];
+    if(!r || (Array.isArray(r) && !r.length)) saltate.push(q.q);
+  }));
+  if(saltate.length) fuori += "\n\n== DA VEDERE A VOCE ==\n" + saltate.map(x=>"- " + x).join("\n");
+  return fuori;
+}
+
+function finale(){
+  const testo = testoRisposte();
+  const quante = SEZIONI.reduce((n,s)=> n + s.qs.filter(q=>{
+    const r = risposte[q.id];
+    return r && !(Array.isArray(r) && !r.length);
+  }).length, 0);
+  const totale = SEZIONI.reduce((n,s)=> n + s.qs.length, 0);
+
+  palco.innerHTML = `
+  <div class="scena fine">
+    <div class="copertina">
+      <div class="bollo">Grazie<br>·</div>
+      <p class="occhiello">Fatto</p>
+      <h1>Adesso <i>tocca a me.</i></h1>
+      <p>Hai risposto a <b>${quante} domande su ${totale}</b>. Quelle saltate non sono un problema:
+         le vediamo insieme in due minuti al telefono.</p>
+      <p>Copia le risposte e mandamele, così comincio a lavorarci.</p>
+      <div class="comandi">
+        <button class="tasto pieno" id="pdf">Salva e mandami il PDF</button>
+        <button class="tasto" id="wa">Scrivimi su WhatsApp</button>
+        <button class="tasto" id="copia">Copia il testo</button>
+      </div>
+      <p class="dritta">Dal telefono, dopo «Salva e mandami il PDF» si apre la finestra di
+        condivisione: scegli WhatsApp e mandalo a ${CONTATTO.nome}.</p>
+    </div>
+    <div class="riepilogo" id="riep">${esc(testo)}</div>
+    <div class="comandi">
+      <button class="tasto" id="torna">Torna indietro e correggi</button>
+    </div>
+  </div>`;
+
+  document.getElementById("copia").onclick = ()=> copiaTesto(testo);
+  document.getElementById("pdf").onclick = ()=> facciaPdf();
+  document.getElementById("wa").onclick = ()=>{
+    const messaggio = "Ciao " + CONTATTO.nome + ", ho compilato il questionario per il sito di Casa Linda Market.";
+    window.open("https://wa.me/" + CONTATTO.whatsapp + "?text=" + encodeURIComponent(messaggio), "_blank");
+  };
+  document.getElementById("torna").onclick = ()=>{ scena = SEZIONI.length - 1; disegna(); };
+  scena = SEZIONI.length;
+  avanzamento();
+  window.scrollTo({top:0, behavior:"instant"});
+}
+
+
+/* ======================================================================
+   IL PDF DELLE RISPOSTE
+   Due accorgimenti che sembrano dettagli e non lo sono:
+   1) il testo va ripulito dei caratteri tipografici (virgolette curve,
+      trattini lunghi, puntini): i font di serie del generatore non li
+      conoscono e, senza pulizia, pezzi di frase sparirebbero dal foglio;
+   2) la consegna passa dal foglio di condivisione del telefono quando c'e'
+      (su iPhone e' cosi' che si manda direttamente su WhatsApp); dove non
+      c'e', si scarica. Su iPhone si passa il Blob e non l'indirizzo lungo,
+      perche' quello viene tagliato a meta'.
+   ====================================================================== */
+function pulito(s){
+  return String(s || "")
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D\u00AB\u00BB]/g, '"')
+    .replace(/[\u2013\u2014]/g, "-")
+    .replace(/\u2026/g, "...")
+    .replace(/[\u00A0\u202F]/g, " ")
+    .replace(/\u00B7/g, "-");
+}
+
+function facciaPdf(){
+  if(!window.jspdf || !window.jspdf.jsPDF){
+    dimmi("Il PDF non si carica: usa «Copia il testo»");
+    return;
+  }
+  const { jsPDF } = window.jspdf;
+  const f = new jsPDF({unit:"mm", format:"a4"});
+  const bordo = 18, largo = 210 - bordo * 2;
+  let y = 22;
+  const spazio = (quanto)=>{ if(y + quanto > 280){ f.addPage(); y = 20; } };
+
+  f.setFont("helvetica", "bold"); f.setFontSize(17); f.setTextColor(38, 53, 141);
+  f.text("CASA LINDA MARKET", bordo, y); y += 7;
+  f.setFont("helvetica", "normal"); f.setFontSize(10); f.setTextColor(120, 115, 108);
+  f.text("Risposte per il sito  -  " + new Date().toLocaleDateString("it-IT"), bordo, y); y += 6;
+  f.setDrawColor(228, 13, 17); f.setLineWidth(.7); f.line(bordo, y, bordo + 34, y);
+  f.setDrawColor(38, 53, 141); f.setLineWidth(.4); f.line(bordo + 34, y, 210 - bordo, y);
+  y += 9;
+
+  SEZIONI.forEach(function(s){
+    let intestata = false;
+    s.qs.forEach(function(q){
+      const r = risposte[q.id];
+      if(!r || (Array.isArray(r) && !r.length)) return;
+      const valore = Array.isArray(r) ? r.join(", ") : r;
+      if(!intestata){
+        spazio(14);
+        f.setFont("helvetica", "bold"); f.setFontSize(11); f.setTextColor(38, 53, 141);
+        f.text(pulito(s.n + "  " + s.tit.toUpperCase()), bordo, y); y += 7;
+        intestata = true;
+      }
+      const righeQ = f.splitTextToSize(pulito(q.q), largo);
+      spazio(righeQ.length * 4 + 14);
+      f.setFont("helvetica", "bold"); f.setFontSize(8.5); f.setTextColor(125, 120, 112);
+      f.text(righeQ, bordo, y); y += righeQ.length * 4 + 2;
+      const righeR = f.splitTextToSize(pulito(valore), largo);
+      spazio(righeR.length * 5 + 10);
+      f.setFont("helvetica", "normal"); f.setFontSize(10.5); f.setTextColor(34, 29, 24);
+      f.text(righeR, bordo, y); y += righeR.length * 5.2 + 8;
+    });
+    if(intestata) y += 3;
+  });
+
+  const saltate = [];
+  SEZIONI.forEach(function(s){ s.qs.forEach(function(q){
+    const r = risposte[q.id];
+    if(!r || (Array.isArray(r) && !r.length)) saltate.push(q.q);
+  }); });
+  if(saltate.length){
+    spazio(16);
+    f.setFont("helvetica", "bold"); f.setFontSize(11); f.setTextColor(228, 13, 17);
+    f.text("DA VEDERE A VOCE", bordo, y); y += 7;
+    f.setFont("helvetica", "normal"); f.setFontSize(9.5); f.setTextColor(125, 120, 112);
+    saltate.forEach(function(x){
+      const righe = f.splitTextToSize(pulito("- " + x), largo);
+      spazio(righe.length * 4.6 + 4);
+      f.text(righe, bordo, y); y += righe.length * 4.6 + 1.5;
+    });
+  }
+
+  f.setFont("helvetica", "normal"); f.setFontSize(8); f.setTextColor(175, 170, 162);
+  f.text(pulito("Questionario preparato da Insegna per Casa Linda Market"), bordo, 288);
+
+  consegna(f.output("blob"));
+}
+
+function consegna(blob){
+  const nome = "CasaLinda_risposte.pdf";
+  try{
+    const file = new File([blob], nome, {type:"application/pdf"});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      navigator.share({files:[file], title:"Questionario Casa Linda Market"})
+        .then(function(){ dimmi("Mandato. Grazie!"); })
+        .catch(function(err){ if(!err || err.name !== "AbortError") scarica(blob, nome); });
+      return;
+    }
+  }catch(e){}
+  scarica(blob, nome);
+}
+
+function scarica(blob, nome){
+  const indirizzo = URL.createObjectURL(blob);
+  const iphone = /iP(hone|ad|od)/i.test(navigator.userAgent);
+  const a = document.createElement("a");
+  if(("download" in a) && !iphone){
+    a.href = indirizzo; a.download = nome;
+    document.body.appendChild(a); a.click(); a.remove();
+    dimmi("PDF salvato: ora mandamelo su WhatsApp");
+  } else {
+    window.location.href = indirizzo;   /* iPhone datati: apre il PDF intero, poi «Condividi» */
+  }
+  setTimeout(function(){ try{ URL.revokeObjectURL(indirizzo); }catch(e){} }, 15000);
+}
+
+function copiaTesto(testo, zitto){
+  const fatto = ()=> dimmi(zitto ? "Risposte copiate: incollale nella chat" : "Copiato. Ora incollalo dove vuoi.");
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(testo).then(fatto).catch(()=> ripiego(testo, fatto));
+  } else {
+    ripiego(testo, fatto);
+  }
+}
+function ripiego(testo, poi){
+  const a = document.createElement("textarea");
+  a.value = testo;
+  a.style.cssText = "position:fixed;left:-9999px;top:0";
+  document.body.appendChild(a);
+  a.select();
+  try { document.execCommand("copy"); poi(); }
+  catch(e){ dimmi("Copia a mano il testo qui sotto"); }
+  document.body.removeChild(a);
+}
+
+function disegna(){
+  if(scena < 0) copertina();
+  else if(scena >= SEZIONI.length) finale();
+  else sezione(scena);
+}
+disegna();
+</script>
+</body>
+</html>
